@@ -1,10 +1,13 @@
-import { AuthConfig } from "convex/server";
+import type { AuthConfig } from "convex/server";
 
 export default {
   providers: [
     {
-      domain: process.env.HERCULES_OIDC_AUTHORITY!,
-      applicationID: process.env.HERCULES_OIDC_CLIENT_ID!,
+      type: "customJwt",
+      issuer: "https://securetoken.google.com/event-ually-8aeb3",
+      applicationID: "event-ually-8aeb3",
+      jwks: "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
+      algorithm: "RS256",
     },
   ],
 } satisfies AuthConfig;

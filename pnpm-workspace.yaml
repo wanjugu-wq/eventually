@@ -12,8 +12,10 @@ minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - "@usehercules/*"
 allowBuilds:
+  '@firebase/util': true
   "@swc/core": true
   esbuild: true
+  protobufjs: true
 
 overrides:
   # GHSA-qrxm-fqhp-jwvm batch, fixed in 8.12.2. Lifts the lockfile off the

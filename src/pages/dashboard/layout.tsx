@@ -3,7 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 import Logo from "@/components/logo.tsx";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import { useAuth } from "@/hooks/use-auth.ts";
+import { useFirebaseAuth } from "@/hooks/use-firebase-auth";
 import { useBusiness } from "@/hooks/use-business.ts";
 
 function HeaderLinks() {
@@ -18,7 +18,7 @@ function HeaderLinks() {
 }
 
 export default function DashboardLayout() {
-  const { user } = useAuth();
+  const { user } = useFirebaseAuth();
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
@@ -28,7 +28,7 @@ export default function DashboardLayout() {
             <Authenticated>
               <HeaderLinks />
               <span className="hidden text-[13px] text-muted-foreground lg:inline">
-                {user?.profile.name ?? user?.profile.email}
+                {user?.displayName ?? user?.email}
               </span>
             </Authenticated>
             <SignInButton variant="ghost" size="sm" />
