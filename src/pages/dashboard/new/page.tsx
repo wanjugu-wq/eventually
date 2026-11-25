@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft } from "@phosphor-icons/react";
 import { api } from "@/convex/_generated/api.js";
+import BackButton from "@/components/back-button.tsx";
 import { Label } from "@/components/ui/label.tsx";
 import { getErrorMessage } from "@/lib/format.ts";
 import { useBusiness } from "@/hooks/use-business.ts";
@@ -34,9 +34,7 @@ export default function NewEventPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link to="/dashboard" className="flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
-        <ArrowLeft /> Back
-      </Link>
+      <BackButton to="/dashboard" label="Back home" />
       <h1 className="pt-4 pb-8 font-serif text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.05em]">New event</h1>
       {teams.length > 0 && (
         <div className="space-y-2 pb-6">

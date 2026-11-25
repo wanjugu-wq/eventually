@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { UsersThree } from "@phosphor-icons/react";
 import { api } from "@/convex/_generated/api.js";
+import BackButton from "@/components/back-button.tsx";
 import Logo from "@/components/logo.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { SignInButton } from "@/components/ui/signin.tsx";
@@ -33,7 +34,10 @@ export default function JoinTeamPage() {
   const invite = useQuery(api.team.previewInvite, { code });
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6 text-center">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background p-6 text-center">
+      <div className="absolute top-6 left-6">
+        <BackButton to="/" label="Home" />
+      </div>
       <Logo />
       <UsersThree size={52} weight="light" className="mt-12" />
       {invite === undefined ? (
