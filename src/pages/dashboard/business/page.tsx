@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
-import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, Copy, Trash, UsersThree } from "@phosphor-icons/react";
+import { Copy, Trash, UsersThree } from "@phosphor-icons/react";
 import { format, parseISO } from "date-fns";
 import { api } from "@/convex/_generated/api.js";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
+import BackButton from "@/components/back-button.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Label } from "@/components/ui/label.tsx";
@@ -133,9 +133,7 @@ export default function BusinessSettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link to="/dashboard" className="flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
-        <ArrowLeft /> Back
-      </Link>
+      <BackButton to="/dashboard" label="All events" />
       <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.05em]">Business &amp; team</h1>
       {account === undefined ? (
         <Skeleton className="h-60" />

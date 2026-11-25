@@ -12,6 +12,7 @@ import BusinessSettingsPage from "./pages/dashboard/business/page.tsx";
 import AdminPage from "./pages/dashboard/admin/page.tsx";
 import JoinTeamPage from "./pages/join/page.tsx";
 import ClientViewPage from "./pages/client/page.tsx";
+import LiveScreenPage from "./pages/live/page.tsx";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/e/:slug" element={<GuestEventPage />} />
           <Route path="/join/:code" element={<JoinTeamPage />} />
           <Route path="/client/:code" element={<ClientViewPage />} />
+          <Route path="/live/:eventId" element={<LiveScreenPage />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<DashboardPage />} />
             <Route path="new" element={<NewEventPage />} />

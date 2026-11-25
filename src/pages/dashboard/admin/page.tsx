@@ -5,6 +5,7 @@ import { Briefcase } from "@phosphor-icons/react";
 import { format, parseISO } from "date-fns";
 import { api } from "@/convex/_generated/api.js";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
+import BackButton from "@/components/back-button.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
@@ -74,11 +75,17 @@ export default function AdminPage() {
 
   if (account === undefined) return <Skeleton className="h-60" />;
   if (!isAdmin) {
-    return <p className="py-20 text-center text-muted-foreground">This page is only for the app owner.</p>;
+    return (
+      <div className="mx-auto max-w-4xl">
+        <BackButton to="/dashboard" label="All events" />
+        <p className="py-20 text-center text-muted-foreground">This page is only for the app owner.</p>
+      </div>
+    );
   }
   return (
     <div className="mx-auto max-w-4xl">
-      <p className="text-[12px] uppercase tracking-[0.22em] text-muted-foreground">Admin</p>
+      <BackButton to="/dashboard" label="All events" />
+      <p className="pt-4 text-[12px] uppercase tracking-[0.22em] text-muted-foreground">Admin</p>
       <h1 className="pt-2 pb-8 font-serif text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.05em]">Business accounts</h1>
       <Tabs value={status} onValueChange={(v) => setStatus(v === "approved" || v === "rejected" ? v : "pending")}>
         <TabsList>

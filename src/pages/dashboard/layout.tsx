@@ -1,10 +1,16 @@
-import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
-import { Link, Outlet } from "react-router-dom";
+import { Authenticated, Unauthenticated, AuthLoading } from "convex/react";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { toast } from "sonner";
+import { SignOut } from "@phosphor-icons/react";
+import BackButton from "@/components/back-button.tsx";
 import Logo from "@/components/logo.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useFirebaseAuth } from "@/hooks/use-firebase-auth";
 import { useBusiness } from "@/hooks/use-business.ts";
+import { auth } from "@/lib/firebase.ts";
 
 function HeaderLinks() {
   const { isBusiness, isAdmin, account } = useBusiness();
@@ -17,8 +23,36 @@ function HeaderLinks() {
   ));
 }
 
+function SignOutButton() {
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      toast.success("Signed out");
+    } catch {
+      toast.error("Could not sign out. Please try again.");
+    }
+  };
+
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="cursor-pointer gap-1.5 text-[13px]"
+      aria-label="Sign out"
+      onClick={() => void handleSignOut()}
+    >
+      <SignOut size={16} />
+      <span className="hidden sm:inline">Sign out</span>
+    </Button>
+  );
+}
+
 export default function DashboardLayout() {
   const { user } = useFirebaseAuth();
+  const { pathname } = useLocation();
+  // Other dashboard pages have their own back button; only the main dashboard goes back to the landing page
+  const isDashboardHome = pathname.replace(/\/+$/, "") === "/dashboard";
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
@@ -30,12 +64,20 @@ export default function DashboardLayout() {
               <span className="hidden text-[13px] text-muted-foreground lg:inline">
                 {user?.displayName ?? user?.email}
               </span>
+              <SignOutButton />
             </Authenticated>
-            <SignInButton variant="ghost" size="sm" />
+            <Unauthenticated>
+              <SignInButton variant="ghost" size="sm" />
+            </Unauthenticated>
           </div>
         </div>
       </header>
       <main className="mx-auto max-w-[1300px] px-5 py-8 md:px-10 md:py-12">
+        {isDashboardHome && (
+          <div className="pb-6">
+            <BackButton to="/" label="Back to home" />
+          </div>
+        )}
         <AuthLoading>
           <div className="space-y-4">
             {Array.from({ length: 3 }).map((_, i) => (
