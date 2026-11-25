@@ -4,7 +4,6 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   Gift,
-  Television,
   UsersThree,
   VideoCamera,
   Wallet,
@@ -21,11 +20,9 @@ import GiftManager from "./_components/gift-manager.tsx";
 import GalleryManager from "./_components/gallery-manager.tsx";
 import MessageInbox from "./_components/message-inbox.tsx";
 import ClientPanel from "./_components/client-panel.tsx";
+import LiveScreenPanel from "./_components/live-screen-panel.tsx";
 
-const SOON = [
-  { icon: VideoCamera, label: "Videobook" },
-  { icon: Television, label: "Live Screen" },
-];
+const SOON = [{ icon: VideoCamera, label: "Videobook" }];
 
 export default function EventDashboardPage() {
   const { eventId } = useParams();
@@ -95,6 +92,7 @@ export default function EventDashboardPage() {
           <TabsTrigger value="gifts" className="cursor-pointer">Giftbook{alerts && alerts.length > 0 ? ` (${alerts.length})` : ""}</TabsTrigger>
           <TabsTrigger value="gallery" className="cursor-pointer">Gallery</TabsTrigger>
           <TabsTrigger value="messages" className="cursor-pointer">Messages</TabsTrigger>
+          <TabsTrigger value="live" className="cursor-pointer">Live Screen</TabsTrigger>
           {event.isBusinessEvent && <TabsTrigger value="client" className="cursor-pointer">Client</TabsTrigger>}
           <TabsTrigger value="details" className="cursor-pointer">Event details</TabsTrigger>
           {SOON.map((s) => (
@@ -123,6 +121,9 @@ export default function EventDashboardPage() {
         </TabsContent>
         <TabsContent value="messages" className="pt-6">
           <MessageInbox eventId={id} />
+        </TabsContent>
+        <TabsContent value="live" className="pt-6">
+          <LiveScreenPanel event={event} />
         </TabsContent>
         {event.isBusinessEvent && (
           <TabsContent value="client" className="pt-6">

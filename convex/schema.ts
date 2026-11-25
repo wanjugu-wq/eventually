@@ -53,6 +53,8 @@ export default defineSchema({
     qrIntervalMinutes: v.optional(v.number()),
     // Device pass granted after a valid scan; rotating it revokes all passes
     accessCode: v.optional(v.string()),
+    // Live Screen: guest messages appear on the venue screen only when the host turns this on
+    liveShowMessages: v.optional(v.boolean()),
     // Business accounts: who the event is being run for
     clientName: v.optional(v.string()),
     clientPhone: v.optional(v.string()),

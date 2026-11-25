@@ -16,6 +16,7 @@ import type * as lib_auth from "../lib/auth.js";
 import type * as lib_guestAccess from "../lib/guestAccess.js";
 import type * as lib_limits from "../lib/limits.js";
 import type * as lib_qr from "../lib/qr.js";
+import type * as liveScreen from "../liveScreen.js";
 import type * as media from "../media.js";
 import type * as messages from "../messages.js";
 import type * as rsvps from "../rsvps.js";
@@ -37,6 +38,7 @@ declare const fullApi: ApiFromModules<{
   "lib/guestAccess": typeof lib_guestAccess;
   "lib/limits": typeof lib_limits;
   "lib/qr": typeof lib_qr;
+  liveScreen: typeof liveScreen;
   media: typeof media;
   messages: typeof messages;
   rsvps: typeof rsvps;
