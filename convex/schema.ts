@@ -135,6 +135,21 @@ export default defineSchema({
     .index("by_event", ["eventId"])
     .index("by_event_and_guestKey", ["eventId", "guestKey"]),
 
+  // Guest video tributes, kept separate from the photo/video gallery. guestKey is the same per-device id
+  videoBookEntries: defineTable({
+    eventId: v.id("events"),
+    storageId: v.id("_storage"),
+    guestKey: v.string(),
+    guestName: v.string(),
+    message: v.optional(v.string()),
+    duration: v.optional(v.number()),
+    status: v.union(v.literal("ready"), v.literal("processing"), v.literal("failed")),
+    createdAt: v.number(),
+  })
+    .index("by_event", ["eventId"])
+    .index("by_event_and_status", ["eventId", "status"])
+    .index("by_event_and_guestKey", ["eventId", "guestKey"]),
+
   giftAlerts: defineTable({
     eventId: v.id("events"),
     giftName: v.string(),

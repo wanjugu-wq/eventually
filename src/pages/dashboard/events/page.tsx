@@ -21,8 +21,7 @@ import GalleryManager from "./_components/gallery-manager.tsx";
 import MessageInbox from "./_components/message-inbox.tsx";
 import ClientPanel from "./_components/client-panel.tsx";
 import LiveScreenPanel from "./_components/live-screen-panel.tsx";
-
-const SOON = [{ icon: VideoCamera, label: "Videobook" }];
+import VideobookManager from "./_components/videobook-manager.tsx";
 
 export default function EventDashboardPage() {
   const { eventId } = useParams();
@@ -31,6 +30,7 @@ export default function EventDashboardPage() {
   const update = useMutation(api.events.update);
   const gifts = useQuery(api.gifts.listForHost, { eventId: id });
   const alerts = useQuery(api.gifts.unreadAlerts, { eventId: id });
+  const videoCount = useQuery(api.videoBook.countForHost, { eventId: id });
 
   if (event === undefined) {
     return <div className="space-y-4"><Skeleton className="h-28" /><Skeleton className="h-64" /></div>;
@@ -38,7 +38,7 @@ export default function EventDashboardPage() {
 
   const stats = [
     { icon: Wallet, label: "Digital Wallet", value: formatKes(0) },
-    { icon: VideoCamera, label: "Video Tributes", value: "0" },
+    { icon: VideoCamera, label: "Video Tributes", value: String(videoCount ?? 0) },
     { icon: Gift, label: "Giftbook Entries", value: String(gifts?.filter((g) => g.status !== "available").length ?? 0) },
     { icon: UsersThree, label: "Guests attending", value: String(event.attendingCount) },
   ];
@@ -91,20 +91,11 @@ export default function EventDashboardPage() {
           <TabsTrigger value="share" className="cursor-pointer">QR &amp; invite</TabsTrigger>
           <TabsTrigger value="gifts" className="cursor-pointer">Giftbook{alerts && alerts.length > 0 ? ` (${alerts.length})` : ""}</TabsTrigger>
           <TabsTrigger value="gallery" className="cursor-pointer">Gallery</TabsTrigger>
+          <TabsTrigger value="videobook" className="cursor-pointer">Videobook</TabsTrigger>
           <TabsTrigger value="messages" className="cursor-pointer">Messages</TabsTrigger>
           <TabsTrigger value="live" className="cursor-pointer">Live Screen</TabsTrigger>
           {event.isBusinessEvent && <TabsTrigger value="client" className="cursor-pointer">Client</TabsTrigger>}
           <TabsTrigger value="details" className="cursor-pointer">Event details</TabsTrigger>
-          {SOON.map((s) => (
-            <button
-              key={s.label}
-              type="button"
-              className="flex cursor-pointer items-center gap-1.5 px-3 text-sm text-muted-foreground"
-              onClick={() => toast("Coming soon in a future milestone!")}
-            >
-              <s.icon size={14} /> {s.label}
-            </button>
-          ))}
         </TabsList>
         <TabsContent value="guests" className="pt-6">
           <p className="pb-4 text-[14px] text-muted-foreground">{event.rsvpCount} RSVPs &middot; {event.attendingCount} attending</p>
@@ -118,6 +109,9 @@ export default function EventDashboardPage() {
         </TabsContent>
         <TabsContent value="gallery" className="pt-6">
           <GalleryManager eventId={id} />
+        </TabsContent>
+        <TabsContent value="videobook" className="pt-6">
+          <VideobookManager eventId={id} />
         </TabsContent>
         <TabsContent value="messages" className="pt-6">
           <MessageInbox eventId={id} />

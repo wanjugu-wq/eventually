@@ -22,6 +22,7 @@ import type * as messages from "../messages.js";
 import type * as rsvps from "../rsvps.js";
 import type * as team from "../team.js";
 import type * as users from "../users.js";
+import type * as videoBook from "../videoBook.js";
 
 import type {
   ApiFromModules,
@@ -44,6 +45,7 @@ declare const fullApi: ApiFromModules<{
   rsvps: typeof rsvps;
   team: typeof team;
   users: typeof users;
+  videoBook: typeof videoBook;
 }>;
 
 /**

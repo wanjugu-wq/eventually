@@ -5,6 +5,7 @@ import { isBusiness } from "./auth";
 
 export const FREE_UPLOADS_PER_GUEST = 15;
 export const BUSINESS_UPLOADS_PER_GUEST = 30;
+export const VIDEO_BOOK_PER_GUEST = 3;
 export const MESSAGES_PER_GUEST = 20;
 export const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
