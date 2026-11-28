@@ -12,6 +12,7 @@ import RsvpForm from "./_components/rsvp-form.tsx";
 import Giftbook from "./_components/giftbook.tsx";
 import GuestGallery from "./_components/guest-gallery.tsx";
 import GuestMessageForm from "./_components/guest-message-form.tsx";
+import VideoBook from "./_components/video-book.tsx";
 import { useGuestPass } from "./_hooks/use-guest-pass.ts";
 import { getGuestKey } from "@/lib/guest-identity.ts";
 
@@ -20,7 +21,7 @@ const ACTIONS: { icon: typeof Gift; label: string; target?: string }[] = [
   { icon: ChatCircleText, label: "Leave a message", target: "messages" },
   { icon: Gift, label: "Giftbook", target: "giftbook" },
   { icon: Wallet, label: "Send a gift" },
-  { icon: VideoCamera, label: "Video tribute" },
+  { icon: VideoCamera, label: "Video tribute", target: "video-book" },
 ];
 
 export default function GuestEventPage() {
@@ -109,6 +110,13 @@ export default function GuestEventPage() {
           <h2 className="pt-2 pb-2 font-serif text-[clamp(2.2rem,5vw,3.2rem)] leading-none tracking-[-0.05em]">Share the moments</h2>
           <p className="pb-8 font-mono text-[21px] text-muted-foreground">Every photo and video you share lands in one shared album.</p>
           <GuestGallery eventId={event._id} pass={pass} guestKey={guestKey} />
+        </div>
+
+        <div id="video-book" className="scroll-mt-6 pt-14">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Video Book</p>
+          <h2 className="pt-2 pb-2 font-serif text-[clamp(2.2rem,5vw,3.2rem)] leading-none tracking-[-0.05em]">Record a tribute</h2>
+          <p className="pb-8 font-mono text-[21px] text-muted-foreground">Leave a personal video message for the hosts.</p>
+          <VideoBook eventId={event._id} pass={pass} guestKey={guestKey} />
         </div>
 
         <div id="messages" className="scroll-mt-6 pt-14">
