@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils.ts";
 
+
 type Props = {
   /** Where the button goes. Always works, even when the page was opened directly from a link. */
   to: string;
